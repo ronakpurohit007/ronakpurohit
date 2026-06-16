@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronak — Flutter Developer Portfolio</title>
+    <meta name="description"
+        content="Portfolio of a Flutter Developer with 1.5+ years of experience building high-performance mobile applications for companies, startups, and freelance clients.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Animated Aurora Gradient Overlay -->
+    <div class="aurora-overlay"></div>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <span class="loader-text">RONAK</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="images/ronak_name_logo.png" alt="Ronak Logo"
+                    style="height: 100px; object-fit: contain; padding-top: 25px;">
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+                <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+                <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Nav Progress Bar -->
+        <div class="nav-progress">
+            <div class="nav-progress-bar" id="nav-progress-bar"></div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero section-padding">
+            <div class="hero-content">
+                <div class="hero-text-wrapper gs-reveal">
+                    <!-- <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        <span>Available for freelance work</span>
+                    </div> -->
+                    <h2 class="greeting">HELLO, I'M RONAK</h2>
+                    <h1 class="name">
+                        <span class="name-line">Flutter</span>
+                        <span class="name-line gradient-text">Developer</span>
+                    </h1>
+                    <p class="tagline">"Building powerful mobile applications for companies, startups, and freelance
+                        clients using Flutter."</p>
+
+                    <div class="cta-buttons">
+                        <a href="#projects" class="btn btn-primary magnetic-btn">
+                            <span class="btn-text">View My Work</span>
+                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                        <a href="https://drive.google.com/file/d/1kQdpcv-35jvF-JSyI-vaxrsv6UpGQGyt/view?usp=sharing"
+                            target="_blank" class="btn btn-outline magnetic-btn">
+                            <span class="btn-text">Download Resume</span>
+                            <span class="btn-icon"><i class="fa-solid fa-download"></i></span>
+                        </a>
+                        <a href="#contact" class="btn btn-outline magnetic-btn">
+                            <span class="btn-text">Contact Me</span>
+                            <span class="btn-icon"><i class="fa-solid fa-envelope"></i></span>
+                        </a>
+                    </div>
+
+                    <!-- Scroll Indicator -->
+                    <div class="scroll-indicator">
+                        <div class="mouse">
+                            <div class="wheel"></div>
+                        </div>
+                        <span>Scroll Down</span>
+                    </div>
+                </div>
+                <div class="hero-visual gs-reveal">
+                    <!-- 3D Floating Phone Mockup -->
+                    <div class="phone-3d-wrapper" id="phone-3d">
+                        <div class="phone-glow"></div>
+                        <div class="iphone-frame">
+                            <div class="iphone-notch"></div>
+                            <div class="iphone-screen">
+                                <img src="images/app_mockup.png" alt="App Dashboard Mockup">
+                            </div>
+                        </div>
+                        <!-- Orbiting Elements -->
+                        <div class="orbit-ring orbit-1">
+                            <div class="orbit-dot"><i class="fa-brands fa-flutter"></i></div>
+                        </div>
+                        <div class="orbit-ring orbit-2">
+                            <div class="orbit-dot"><i class="fa-brands fa-google"></i></div>
+                        </div>
+                        <div class="orbit-ring orbit-3">
+                            <div class="orbit-dot"><i class="fa-solid fa-code"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-tag">// who am i</span>
+                <h2>About <span class="accent">Me</span></h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text glass-card gs-reveal">
+                    <p class="lead">My name is Ronak. I am a Flutter Developer with 1.5+ years of experience building
+                        scalable, high-performance mobile applications.</p>
+                    <p>Currently, I work as a professional Flutter Developer at Let's Enkindle, where I contribute to
+                        the development of robust and user-friendly mobile applications. In addition to my full-time
+                        role, I provide freelance Flutter development services to startups, businesses, and individual
+                        clients, helping them transform ideas into reliable and scalable mobile solutions.</p>
+                    <p>I am passionate about creating clean, efficient, and maintainable code while delivering seamless
+                        user experiences across Android and iOS platforms.</p>
+
+                    <div class="about-stats-grid">
+                        <div class="stat-item tilt-card">
+                            <div class="stat-icon"><i class="fa-solid fa-calendar"></i></div>
+                            <h3 class="counter" data-target="1.5">0</h3><span class="plus">+</span>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="stat-item tilt-card">
+                            <div class="stat-icon"><i class="fa-solid fa-rocket"></i></div>
+                            <h3 class="counter" data-target="8">0</h3><span class="plus">+</span>
+                            <p>Major Projects</p>
+                        </div>
+                        <div class="stat-item tilt-card">
+                            <div class="stat-icon"><i class="fa-solid fa-building"></i></div>
+                            <h3>Full-Time</h3>
+                            <p>Flutter Developer</p>
+                        </div>
+                        <div class="stat-item tilt-card">
+                            <div class="stat-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                            <h3>Freelance</h3>
+                            <p>Flutter Developer</p>
+                        </div>
+                        <div class="stat-item tilt-card">
+                            <div class="stat-icon"><i class="fa-brands fa-app-store"></i></div>
+                            <h3>Android & iOS</h3>
+                            <p>Apps Deployed</p>
+                        </div>
+                        <div class="stat-item tilt-card">
+                            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                            <h3 class="counter" data-target="4">0</h3><span class="plus">+</span>
+                            <p>Happy Clients</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-tag">// what i do</span>
+                <h2>My <span class="accent">Specialties</span></h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="skills-grid">
+                <!-- Core Tech -->
+                <div class="skill-category glass-card tilt-card gs-reveal">
+                    <div class="skill-icon-wrapper">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3>Core Tech</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag"><i class="fa-brands fa-flutter"></i> Flutter & Dart</span>
+                        <span class="skill-tag"><i class="fa-solid fa-mobile-screen"></i> Android & iOS Dev</span>
+                        <span class="skill-tag"><i class="fa-solid fa-palette"></i> Responsive UI/UX</span>
+                    </div>
+                </div>
+
+                <!-- Backend & Integration -->
+                <div class="skill-category glass-card tilt-card gs-reveal">
+                    <div class="skill-icon-wrapper">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h3>Backend & Integration</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag"><i class="fa-brands fa-google"></i> Firebase</span>
+                        <span class="skill-tag"><i class="fa-solid fa-database"></i> Supabase</span>
+                        <span class="skill-tag"><i class="fa-solid fa-network-wired"></i> REST API</span>
+                    </div>
+                </div>
+
+                <!-- State Management -->
+                <div class="skill-category glass-card tilt-card gs-reveal">
+                    <div class="skill-icon-wrapper">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <h3>State Management</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Provider</span>
+                        <span class="skill-tag">GetX</span>
+
+                        <span class="skill-tag">Riverpod</span>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="experience section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-tag">// my journey</span>
+                <h2>My <span class="accent">Experience</span></h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item gs-reveal">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-pulse"></div>
+                    </div>
+                    <div class="timeline-content glass-card tilt-card">
+                        <span class="timeline-date"><i class="fa-regular fa-calendar"
+                                style="font-size:14px;vertical-align:middle;margin-right:6px;color:var(--accent-purple);"></i>01
+                            Jan 2025 - 30 Jun 2025</span>
+                        <h3>Flutter Developer Internship</h3>
+                        <h4 style="color: var(--text-secondary); font-weight: 500; margin-bottom: 12px;">Let's enkindle
+                            - Ahmedabad</h4>
+                        <ul class="responsibilities">
+                            <li><i class="fa-solid fa-check"></i> Assisted in the development and testing of Flutter
+                                applications.</li>
+                            <li><i class="fa-solid fa-check"></i> Implemented UI features and integrated REST APIs.</li>
+                            <li><i class="fa-solid fa-check"></i> Collaborated with the team to debug and optimize code.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item gs-reveal">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-pulse"></div>
+                    </div>
+                    <div class="timeline-content glass-card tilt-card">
+                        <span class="timeline-date"><i class="fa-solid fa-circle"
+                                style="font-size:6px;vertical-align:middle;margin-right:6px;color:var(--accent-green);"></i>01
+                            Jul 2025 - Present</span>
+                        <h3>Flutter Developer (Full-Time)</h3>
+                        <h4 style="color: var(--text-secondary); font-weight: 500; margin-bottom: 12px;">Let's enkindle
+                            - Ahmedabad</h4>
+                        <ul class="responsibilities">
+                            <li><i class="fa-solid fa-check"></i> Developing and maintaining production-grade mobile
+                                applications.</li>
+                            <li><i class="fa-solid fa-check"></i> Collaborating with teams to deliver scalable
+                                solutions.</li>
+                            <li><i class="fa-solid fa-check"></i> Implementing APIs, Firebase services, and modern
+                                UI/UX.</li>
+                            <li><i class="fa-solid fa-check"></i> Optimizing app performance and user experience.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item gs-reveal">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-pulse"></div>
+                    </div>
+                    <div class="timeline-content glass-card tilt-card">
+                        <span class="timeline-date"><i class="fa-solid fa-circle"
+                                style="font-size:6px;vertical-align:middle;margin-right:6px;color:var(--accent-green);"></i>Current</span>
+                        <h3>Freelance Flutter Developer</h3>
+                        <ul class="responsibilities">
+                            <li><i class="fa-solid fa-check"></i> Building custom mobile applications for clients.</li>
+                            <li><i class="fa-solid fa-check"></i> End-to-end project development and deployment.</li>
+                            <li><i class="fa-solid fa-check"></i> API integration and backend connectivity.</li>
+                            <li><i class="fa-solid fa-check"></i> App maintenance and feature enhancements.</li>
+                            <li><i class="fa-solid fa-check"></i> Consulting clients on mobile app architecture and best
+                                practices.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="experience section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-tag">// my background</span>
+                <h2>My <span class="accent">Education</span></h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item gs-reveal">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-pulse"></div>
+                    </div>
+                    <div class="timeline-content glass-card tilt-card">
+                        <span class="timeline-date"><i class="fa-solid fa-graduation-cap"
+                                style="font-size:14px;vertical-align:middle;margin-right:6px;color:var(--accent-purple);"></i>2023
+                            - 2025</span>
+                        <h3>MCA (Master of Computer Applications)</h3>
+                        <h4 style="color: var(--text-secondary); font-weight: 500; margin-bottom: 12px;">GLS UNIVERSITY
+                            - Ahmedabad</h4>
+                    </div>
+                </div>
+
+                <div class="timeline-item gs-reveal">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-pulse"></div>
+                    </div>
+                    <div class="timeline-content glass-card tilt-card">
+                        <span class="timeline-date"><i class="fa-solid fa-graduation-cap"
+                                style="font-size:14px;vertical-align:middle;margin-right:6px;color:var(--accent-purple);"></i>2020
+                            - 2023</span>
+                        <h3>BCA (Bachelor of Computer Applications)</h3>
+                        <h4 style="color: var(--text-secondary); font-weight: 500; margin-bottom: 12px;">BHAKTA KAVI
+                            NARSINH MEHTA UNIVERSITY - Junagadh</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="projects section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-tag">// my work</span>
+                <h2>Featured <span class="accent">Projects</span></h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="project-grid">
+                <!-- Project 1: Empower HH -->
+                <div class="project-card glass-card tilt-card gs-reveal">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800&h=500"
+                            alt="Empower HH" loading="lazy">
+                        <div class="project-links-overlay">
+                            <a href="#" class="icon-link" aria-label="Live Demo"><i
+                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <a href="#" class="icon-link" aria-label="Source Code"><i
+                                    class="fa-brands fa-github"></i></a>
+                        </div>
+                        <div class="project-number">01</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Empower HH</h3>
+                        <p>Enterprise-level Flutter application focusing on seamless data integration and robust
+                            architecture.</p>
+                        <div class="tech-stack">
+                            <span>Firebase</span>
+                            <span>Real-time Sync</span>
+                            <span>User Mgmt</span>
+                            <span>Responsive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Pucho.ai -->
+                <div class="project-card glass-card tilt-card gs-reveal">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1676299081847-824916de030a?auto=format&fit=crop&q=80&w=800&h=500"
+                            alt="Pucho.ai" loading="lazy">
+                        <div class="project-links-overlay">
+                            <a href="#" class="icon-link" aria-label="Live Demo"><i
+                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <a href="#" class="icon-link" aria-label="Source Code"><i
+                                    class="fa-brands fa-github"></i></a>
+                        </div>
+                        <div class="project-number">02</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Pucho.ai</h3>
+                        <p>AI-powered chatbot platform delivering next-gen conversational intelligence.</p>
+                        <div class="tech-stack">
+                            <span>Multi-AI</span>
+                            <span>Chat UI</span>
+                            <span>Deep Search</span>
+                            <span>Messaging</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Victor Import -->
+                <div class="project-card glass-card tilt-card gs-reveal">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800&h=500"
+                            alt="Victor Import" loading="lazy">
+                        <div class="project-links-overlay">
+                            <a href="#" class="icon-link" aria-label="Live Demo"><i
+                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <a href="#" class="icon-link" aria-label="Source Code"><i
+                                    class="fa-brands fa-github"></i></a>
+                        </div>
+                        <div class="project-number">03</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Victor Import</h3>
+                        <p>Comprehensive business management application to streamline operations and insights.</p>
+                        <div class="tech-stack">
+                            <span>Products</span>
+                            <span>Analytics</span>
+                            <span>API</span>
+                            <span>Business</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-tag">// let's connect</span>
+                <h2>Get in <span class="accent">Touch</span></h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info glass-card gs-reveal">
+                    <h3>Contact Information</h3>
+                    <p>Let's work together to build something amazing.</p>
+
+                    <ul class="contact-list">
+                        <li>
+                            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <span class="contact-label">Email</span>
+                                <a href="mailto:ronakpurohit07@gmail.com" class="contact-value"
+                                    style="color: inherit; text-decoration: none; transition: color 0.3s;"
+                                    onmouseover="this.style.color='var(--accent-cyan)'"
+                                    onmouseout="this.style.color='inherit'">ronakpurohit07@gmail.com</a>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <span class="contact-label">Phone</span>
+                                <span class="contact-value">+91 9662087897</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="social-links">
+                        <a href="https://github.com/ronak-pucho" class="social-icon magnetic-btn" aria-label="GitHub"><i
+                                class="fa-brands fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/ronak-purohit-9766k" class="social-icon magnetic-btn"
+                            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+
+                    </div>
+                </div>
+
+                <form class="contact-form glass-card gs-reveal" id="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name-input" name="name" placeholder=" " required>
+                        <label for="name-input">Your Name</label>
+                        <div class="form-line"></div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email-input" name="email" placeholder=" " required>
+                        <label for="email-input">Your Email</label>
+                        <div class="form-line"></div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="subject-input" name="subject" placeholder=" " required>
+                        <label for="subject-input">Subject</label>
+                        <div class="form-line"></div>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message-input" name="message" placeholder=" " rows="5" required></textarea>
+                        <label for="message-input">Your Message</label>
+                        <div class="form-line"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 magnetic-btn">
+                        <span class="btn-text">Send Message</span>
+                        <span class="btn-icon"><i class="fa-solid fa-paper-plane"></i></span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" style="display: none;">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="images/ronak_name_logo.png" alt="Ronak Logo"
+                    style="height: 100px; object-fit: contain; padding-top: 25px;">
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2026 Flutter Developer. All rights reserved.</p>
+        </div>
+        <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js for 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="js/three-scene.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
