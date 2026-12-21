@@ -1,0 +1,43 @@
+name: Update resume link
+on:
+  schedule:
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      # Count weeks from Monday 2026-12-28 UTC so year boundaries do not reset the cycle.
+      - name: Check whether the resume update is due
+        id: cadence
+        run: |
+          weeks=$(( ($(date -u +%s) - $(date -ud 2026-12-28 +%s)) / 604800 ))
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || $((weeks % 2)) == 0 ]]; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cadence.outputs.due == 'true'
+        with:
+          ref: main
+      - run: node .github/scripts/resume.mjs
+        if: steps.cadence.outputs.due == 'true'
+      - name: Save changed link
+        if: steps.cadence.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- index.html; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update portfolio resume link" -- index.html
+            git push origin HEAD:main
+            # Bot commits do not automatically rebuild branch-based GitHub Pages.
+            if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null)" = legacy ]; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            fi
+          fi
