@@ -711,6 +711,11 @@ img {
     }
 }
 
+.hero-text-wrapper .greeting,
+.hero-text-wrapper .name {
+    display: block;
+}
+
 .hero-text-wrapper .greeting {
     font-size: 1.2rem;
     color: var(--text-secondary);
